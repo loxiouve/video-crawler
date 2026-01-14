@@ -1,0 +1,31 @@
+# TMOOC 爬虫配置文件示例
+# 复制此文件为 config.yaml 并填入你的信息
+
+# 登录信息
+account:
+  email: "your_email@example.com"    # 你的登录邮箱
+  password: "your_password"           # 你的登录密码
+
+# 爬虫配置
+crawler:
+  concurrent: 3              # 并发下载数（建议 1-5）
+  delay: 2                   # 请求延迟（秒，建议 2-5）
+  timeout: 30                # 请求超时（秒）
+  retry: 3                   # 重试次数
+  use_browser: true          # 是否使用浏览器模式（应对 JS 渲染）
+  
+# 下载配置
+download:
+  path: "./downloads"        # 下载路径
+  chunk_size: 1048576       # 分块大小（字节，1MB = 1048576）
+  resume: true              # 是否支持断点续传
+  
+# 日志配置
+log:
+  level: "info"             # 日志级别：debug/info/warn/error
+  path: "./logs"            # 日志路径
+  
+# 代理配置（可选）
+proxy:
+  enabled: false            # 是否启用代理
+  url: ""                   # 代理地址，如：http://127.0.0.1:7890
